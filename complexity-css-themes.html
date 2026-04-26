@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Complexity CSS Themes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@300..700&family=Instrument+Serif:ital@0;1&family=Geist:wght@300..700&display=swap" rel="stylesheet">
+<style>
+:root,[data-theme="light"]{
+  --bg:#f5f4f0;--surface:#ffffff;--surface-2:#f9f8f5;--border:#e2e0db;
+  --text:#1a1917;--muted:#706e6a;--faint:#b0ada9;
+  --accent:#5b6ad6;--accent-h:#4455c7;--accent-glow:rgba(91,106,214,.15);
+  --card-shadow:0 2px 12px rgba(0,0,0,.07),0 1px 3px rgba(0,0,0,.05);
+  --radius:12px;--font-body:'Geist',sans-serif;--font-display:'Instrument Serif',serif;--font-mono:'Geist Mono',monospace;
+  --transition:180ms cubic-bezier(.16,1,.3,1);
+}
+[data-theme="dark"]{
+  --bg:#0f0f0e;--surface:#171615;--surface-2:#1e1d1c;--border:#2e2c2a;
+  --text:#e8e6e3;--muted:#8a8784;--faint:#4a4845;
+  --accent:#7b8ff5;--accent-h:#9aaaf8;--accent-glow:rgba(123,143,245,.12);
+  --card-shadow:0 2px 16px rgba(0,0,0,.4),0 1px 4px rgba(0,0,0,.3);
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){
+  --bg:#0f0f0e;--surface:#171615;--surface-2:#1e1d1c;--border:#2e2c2a;
+  --text:#e8e6e3;--muted:#8a8784;--faint:#4a4845;
+  --accent:#7b8ff5;--accent-glow:rgba(123,143,245,.12);
+  --card-shadow:0 2px 16px rgba(0,0,0,.4);
+}}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased;scroll-behavior:smooth;scroll-padding-top:80px}
+body{min-height:100dvh;font-family:var(--font-body);font-size:clamp(.9rem,.85rem + .25vw,1rem);color:var(--text);background:var(--bg);line-height:1.6;transition:background var(--transition),color var(--transition)}
+button{cursor:pointer;border:none;background:none;font:inherit;color:inherit}
+img{display:block;max-width:100%}
+::selection{background:var(--accent-glow);color:var(--text)}
+.wrap{max-width:900px;margin-inline:auto;padding-inline:clamp(1rem,4vw,2.5rem)}
+header{position:sticky;top:0;z-index:100;background:color-mix(in oklch,var(--bg) 85%,transparent);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding-block:.75rem}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--text)}
+.logo-text{font-family:var(--font-display);font-size:clamp(1.1rem,1rem + .5vw,1.4rem);font-style:italic;letter-spacing:-.01em}
+.logo-sub{font-size:.72rem;color:var(--muted);font-style:normal;font-weight:400;letter-spacing:.05em;text-transform:uppercase}
+.theme-toggle{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;border:1px solid var(--border);color:var(--muted);background:var(--surface);transition:all var(--transition)}
+.theme-toggle:hover{color:var(--text);border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
+.hero{padding-block:clamp(2.5rem,6vw,5rem) clamp(1.5rem,4vw,3rem);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% -10%,var(--accent-glow) 0%,transparent 70%);pointer-events:none}
+.hero-tag{display:inline-flex;align-items:center;gap:.4rem;font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);background:var(--accent-glow);padding:.25rem .7rem;border-radius:99px;border:1px solid color-mix(in oklch,var(--accent) 25%,transparent);margin-bottom:1.25rem}
+.hero h1{font-family:var(--font-display);font-size:clamp(2.2rem,1rem + 4vw,4.5rem);font-style:italic;line-height:1.1;letter-spacing:-.02em;margin-bottom:.75rem}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{font-size:clamp(.95rem,.9rem + .25vw,1.1rem);color:var(--muted);max-width:58ch;margin-bottom:1rem}
+.alert{display:flex;gap:.6rem;align-items:flex-start;background:color-mix(in oklch,#ef4444 8%,var(--surface));border:1px solid color-mix(in oklch,#ef4444 30%,transparent);border-radius:10px;padding:.75rem 1rem;font-size:.82rem;margin-bottom:1.5rem;color:var(--text)}
+.alert-icon{color:#ef4444;flex-shrink:0;margin-top:.1rem}
+.alert strong{color:#ef4444}
+.alert code{font-family:var(--font-mono);font-size:.75rem;background:color-mix(in oklch,#ef4444 10%,var(--bg));padding:.1rem .35rem;border-radius:3px;color:#ef4444}
+.section{padding-block:clamp(1.5rem,4vw,3rem)}
+.section-label{font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:1.5rem;display:flex;align-items:center;gap:.6rem}
+.section-label::after{content:'';flex:1;height:1px;background:var(--border)}
+.themes-grid{display:grid;grid-template-columns:1fr;gap:1.25rem}
+@media(min-width:640px){.themes-grid{grid-template-columns:1fr 1fr}}
+.theme-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--card-shadow);transition:transform var(--transition),box-shadow var(--transition),border-color var(--transition);display:flex;flex-direction:column}
+.theme-card:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,0,0,.15);border-color:color-mix(in oklch,var(--accent) 40%,var(--border))}
+.theme-preview{height:110px;position:relative;overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.preview-inner{width:85%;height:80%;border-radius:8px;overflow:hidden;display:grid;grid-template-columns:56px 1fr;box-shadow:0 4px 16px rgba(0,0,0,.3)}
+.preview-sidebar{height:100%;display:flex;flex-direction:column;gap:6px;padding:8px 6px}
+.preview-sb-dot{width:100%;height:8px;border-radius:3px;opacity:.7}
+.preview-sb-dot:first-child{opacity:1}
+.preview-main{padding:8px;display:flex;flex-direction:column;gap:5px}
+.preview-bar{height:7px;border-radius:3px}
+.preview-bar.short{width:55%}
+.preview-bar.shorter{width:35%}
+.preview-chip{display:inline-flex;align-items:center;height:14px;width:32px;border-radius:4px;margin-top:2px}
+.t-void .preview-inner{background:#0a0a0b}.t-void .preview-sidebar{background:#111113}.t-void .preview-sb-dot{background:#7c3aed}.t-void .preview-main{background:#0a0a0b}.t-void .preview-bar{background:#1e1e22}.t-void .preview-bar.short{background:#2d2d33}.t-void .preview-chip{background:linear-gradient(135deg,#7c3aed,#ec4899)}
+.t-mono .preview-inner{background:#fafaf9}.t-mono .preview-sidebar{background:#f4f4f2}.t-mono .preview-sb-dot{background:#1a1a18}.t-mono .preview-main{background:#fafaf9}.t-mono .preview-bar{background:#e8e8e5}.t-mono .preview-bar.short{background:#d0d0cd}.t-mono .preview-chip{background:#1a1a18}
+.t-ocean .preview-inner{background:#071e2e}.t-ocean .preview-sidebar{background:#091c2d}.t-ocean .preview-sb-dot{background:#38bdf8}.t-ocean .preview-main{background:#071e2e}.t-ocean .preview-bar{background:#0f2d42}.t-ocean .preview-bar.short{background:#163c55}.t-ocean .preview-chip{background:#0ea5e9}
+.t-forest .preview-inner{background:#0d1a0f}.t-forest .preview-sidebar{background:#0b1a0d}.t-forest .preview-sb-dot{background:#4ade80}.t-forest .preview-main{background:#0d1a0f}.t-forest .preview-bar{background:#152117}.t-forest .preview-bar.short{background:#1c2e1f}.t-forest .preview-chip{background:#22c55e}
+.t-clay .preview-inner{background:#f9f0e8}.t-clay .preview-sidebar{background:#f2e8dc}.t-clay .preview-sb-dot{background:#b45309}.t-clay .preview-main{background:#f9f0e8}.t-clay .preview-bar{background:#e8ddd1}.t-clay .preview-bar.short{background:#d5c7b7}.t-clay .preview-chip{background:#d97706}
+.t-slate .preview-inner{background:#0f172a}.t-slate .preview-sidebar{background:#0d1424}.t-slate .preview-sb-dot{background:#94a3b8}.t-slate .preview-main{background:#0f172a}.t-slate .preview-bar{background:#1e293b}.t-slate .preview-bar.short{background:#2d3f55}.t-slate .preview-chip{background:#38bdf8}
+.theme-badge{position:absolute;top:10px;right:10px;font-size:.62rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:.18rem .5rem;border-radius:99px}
+.badge-dark{background:rgba(0,0,0,.5);color:rgba(255,255,255,.7);backdrop-filter:blur(4px)}
+.badge-light{background:rgba(255,255,255,.6);color:rgba(0,0,0,.6);backdrop-filter:blur(4px)}
+.theme-body{padding:1rem 1.1rem 1.1rem;flex:1;display:flex;flex-direction:column;gap:.6rem}
+.theme-name{font-weight:600;font-size:.95rem;letter-spacing:-.01em}
+.theme-desc{font-size:.8rem;color:var(--muted);line-height:1.45}
+.theme-tags{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.1rem}
+.tag{font-size:.67rem;font-weight:500;letter-spacing:.04em;text-transform:uppercase;padding:.15rem .45rem;border-radius:4px;background:var(--surface-2);color:var(--muted);border:1px solid var(--border)}
+.copy-btn{margin-top:.5rem;display:flex;align-items:center;justify-content:center;gap:.45rem;padding:.55rem 1rem;border-radius:8px;font-size:.8rem;font-weight:500;background:var(--accent-glow);color:var(--accent);border:1px solid color-mix(in oklch,var(--accent) 28%,transparent);transition:all var(--transition)}
+.copy-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.copy-btn.copied{background:#16a34a;border-color:#16a34a;color:#fff}
+.tips-grid{display:grid;grid-template-columns:1fr;gap:.75rem}
+@media(min-width:600px){.tips-grid{grid-template-columns:1fr 1fr}}
+.tip-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:.9rem 1rem;display:flex;gap:.75rem;align-items:flex-start}
+.tip-icon{width:32px;height:32px;flex-shrink:0;border-radius:8px;background:var(--accent-glow);display:flex;align-items:center;justify-content:center;color:var(--accent)}
+.tip-icon svg{width:15px;height:15px}
+.tip-body h3{font-size:.85rem;font-weight:600;margin-bottom:.2rem}
+.tip-body p{font-size:.78rem;color:var(--muted);line-height:1.45}
+.tip-body code{font-family:var(--font-mono);font-size:.72rem;color:var(--accent);background:var(--accent-glow);padding:.05rem .3rem;border-radius:3px}
+footer{border-top:1px solid var(--border);padding-block:2rem;text-align:center;font-size:.78rem;color:var(--faint)}
+footer a{color:var(--muted);text-decoration:none;transition:color var(--transition)}
+footer a:hover{color:var(--accent)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap header-inner">
+    <a href="#" class="logo">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-label="logo">
+        <rect width="28" height="28" rx="7" fill="var(--accent)" opacity=".12"/>
+        <path d="M8 10 L14 7 L20 10 L20 18 L14 21 L8 18 Z" stroke="var(--accent)" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+        <circle cx="14" cy="14" r="2" fill="var(--accent)"/>
+      </svg>
+      <span>
+        <div class="logo-text">Complexity</div>
+        <div class="logo-sub">CSS Themes</div>
+      </span>
+    </a>
+    <button class="theme-toggle" data-theme-toggle aria-label="Switch theme">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="hero">
+      <div class="hero-tag">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        6 Ready-to-Paste Themes · Fixed for Perplexity 2026
+      </div>
+      <h1>Custom CSS for<br><em>Complexity</em></h1>
+      <p>Drop any snippet into Complexity → Settings → Custom CSS. Updated selectors that don't break the main content area.</p>
+
+      <div class="alert">
+        <svg class="alert-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <div><strong>Why the whiteout happened:</strong> The old snippets used <code>[class*="bg-white"]</code> which is too broad in Tailwind — it matched Perplexity's content wrapper and forced a white background with no matching text color override. These fixed versions avoid that selector entirely and only target safe, scoped elements.</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-label">Choose a Theme</div>
+      <div class="themes-grid">
+
+        <div class="theme-card">
+          <div class="theme-preview t-void">
+            <div class="preview-inner"><div class="preview-sidebar"><div class="preview-sb-dot"></div><div class="preview-sb-dot"></div><div class="preview-sb-dot"></div></div><div class="preview-main"><div class="preview-bar"></div><div class="preview-bar short"></div><div class="preview-bar"></div><div class="preview-bar shorter"></div><div class="preview-chip"></div></div></div>
+            <span class="theme-badge badge-dark">Dark</span>
+          </div>
+          <div class="theme-body">
+            <div class="theme-name">Void Purple</div>
+            <div class="theme-desc">Pure black canvas with violet–pink gradient accents. Max focus, zero distraction.</div>
+            <div class="theme-tags"><span class="tag">Dark</span><span class="tag">Bold</span><span class="tag">Gradient</span></div>
+            <button class="copy-btn" onclick="copyTheme(this,'void')">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy CSS
+            </button>
+          </div>
+        </div>
+
+        <div class="theme-card">
+          <div class="theme-preview t-mono">
+            <div class="preview-inner"><div class="preview-sidebar"><div class="preview-sb-dot"></div><div class="preview-sb-dot"></div><div class="preview-sb-dot"></div></div><div class="preview-main"><div class="preview-bar"></div><div class="preview-bar short"></div><div class="preview-bar"></div><div class="preview-bar shorter"></div><div class="preview-chip"></div></div></div>
+            <span class="theme-badge badge-light">Light</span>
+          </div>
+          <div class="theme-body">
+            <div class="theme-name">Mono Paper</div>
+            <div class="theme-desc">Warm off-white with near-black ink. Clean, editorial, distraction-free reading.</div>
+            <div class="theme-tags"><span class="tag">Light</span><span class="tag">Minimal</span><span class="tag">Editorial</span></div>
+            <button class="copy-btn" onclick="copyTheme(this,'mono')">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy CSS
+            </button>
+          </div>
+        </div>
+
+        <div class="theme-card">
+          <div class="theme-preview t-ocean">
+            <div class="preview-inner"><div class="preview-sidebar"><div class="preview-sb-dot"></div><div class="preview-sb-dot"></div><div class="preview-sb-dot"></div></div><div class="preview-main"><div class="preview-bar"></div><div class="preview-bar short"></div><div class="preview-bar"></div><div class="preview-bar shorter"></div><div class="preview-chip"></div></div></div>
+            <span class="theme-badge badge-dark">Dark</span>
+          </div>
+          <div class="theme-body">
+            <div class="theme-name">Deep Ocean</div>
+            <div class="theme-desc">Midnight navy with sky-blue accents. Like writing at the bottom of the sea.</div>
+            <div class="theme-tags"><span class="tag">Dark</span><span class="tag">Cool</span><span class="tag">Serene</span></div>
+            <button class="copy-btn" onclick="copyTheme(this,'ocean')">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy CSS
+            </button>
+          </div>
+        </div>
+
+        <div class="theme-card">
+          <div class="theme-preview t-forest">
+            <div class="preview-inner"><div class="preview-sidebar"><div class="preview-sb-dot"></div><div class="preview-sb-dot"></div><div class="preview-sb-dot"></div></div><div class="preview-main"><div class="preview-bar"></div><div class="preview-bar short"></div><div class="preview-bar"></div><div class="preview-bar shorter"></div><div class="preview-chip"></div></div></div>
+            <span class="theme-badge badge-dark">Dark</span>
+          </div>
+          <div class="theme-body">
+            <div class="theme-name">Forest Hacker</div>
+            <div class="theme-desc">Deep green on black — terminal aesthetic for those who think in code.</div>
+            <div class="theme-tags"><span class="tag">Dark</span><span class="tag">Terminal</span><span class="tag">Hacker</span></div>
+            <button class="copy-btn" onclick="copyTheme(this,'forest')">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy CSS
+            </button>
+          </div>
+        </div>
+
+        <div class="theme-card">
+          <div class="theme-preview t-clay">
+            <div class="preview-inner"><div class="preview-sidebar"><div class="preview-sb-dot"></div><div class="preview-sb-dot"></div><div class="preview-sb-dot"></div></div><div class="preview-main"><div class="preview-bar"></div><div class="preview-bar short"></div><div class="preview-bar"></div><div class="preview-bar shorter"></div><div class="preview-chip"></div></div></div>
+            <span class="theme-badge badge-light">Light</span>
+          </div>
+          <div class="theme-body">
+            <div class="theme-name">Clay Warm</div>
+            <div class="theme-desc">Warm parchment tones with amber highlights. Easy on the eyes for long sessions.</div>
+            <div class="theme-tags"><span class="tag">Light</span><span class="tag">Warm</span><span class="tag">Cozy</span></div>
+            <button class="copy-btn" onclick="copyTheme(this,'clay')">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy CSS
+            </button>
+          </div>
+        </div>
+
+        <div class="theme-card">
+          <div class="theme-preview t-slate">
+            <div class="preview-inner"><div class="preview-sidebar"><div class="preview-sb-dot"></div><div class="preview-sb-dot"></div><div class="preview-sb-dot"></div></div><div class="preview-main"><div class="preview-bar"></div><div class="preview-bar short"></div><div class="preview-bar"></div><div class="preview-bar shorter"></div><div class="preview-chip"></div></div></div>
+            <span class="theme-badge badge-dark">Dark</span>
+          </div>
+          <div class="theme-body">
+            <div class="theme-name">Slate Pro</div>
+            <div class="theme-desc">Deep navy-slate with a Notion/Linear feel. The professional's dark mode.</div>
+            <div class="theme-tags"><span class="tag">Dark</span><span class="tag">Professional</span><span class="tag">Clean</span></div>
+            <button class="copy-btn" onclick="copyTheme(this,'slate')">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy CSS
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-label">Safe Selector Guide</div>
+      <div class="tips-grid">
+        <div class="tip-card">
+          <div class="tip-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <div class="tip-body"><h3>Safe: <code>.fixed</code></h3><p>Reliably targets the sidebar only. Won't bleed into the content area.</p></div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <div class="tip-body"><h3>Safe: <code>:root</code> vars</h3><p>Override Perplexity's CSS variables (like <code>--color-bg</code>) — affects everywhere uniformly.</p></div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg></div>
+          <div class="tip-body"><h3>Avoid: <code>[class*="bg-white"]</code></h3><p>Too broad in Tailwind — matches content wrappers and causes whiteout.</p></div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg></div>
+          <div class="tip-body"><h3>Avoid: bare <code>body</code> color</h3><p>Setting <code>color</code> on body without setting <code>background</code> too causes invisible text.</p></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer><div class="wrap">For use with <a href="https://www.cplx.app" target="_blank" rel="noopener">Complexity</a> extension · Themes fixed for Perplexity 2026</div></footer>
+
+<script>
+(function(){
+  const t=document.querySelector('[data-theme-toggle]'),r=document.documentElement;
+  let d=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
+  r.setAttribute('data-theme',d);
+  const moon='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  const sun='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>';
+  if(t){t.innerHTML=d==='dark'?sun:moon;t.addEventListener('click',()=>{d=d==='dark'?'light':'dark';r.setAttribute('data-theme',d);t.innerHTML=d==='dark'?sun:moon})}
+})();
+
+const THEMES={
+void:`/* ═══════════════════════════════════
+   VOID PURPLE — Complexity Custom CSS
+   Fixed: no [class*="bg-white"] usage
+═══════════════════════════════════ */
+
+/* Sidebar only — safest override */
+.fixed {
+  background-color: #111113 !important;
+  border-color: #1f1f25 !important;
+}
+
+/* CSS variable overrides — affects whole page cleanly */
+:root {
+  --color-background: #0a0a0b !important;
+  --color-foreground: #e2e0e8 !important;
+  --color-card: #14141a !important;
+  --color-border: #1f1f28 !important;
+  --color-primary: #7c3aed !important;
+}
+
+/* Body bg + text together — never one without the other */
+html, body {
+  background-color: #0a0a0b !important;
+  color: #e2e0e8 !important;
+}
+
+/* Main content wrapper — target by role, not bg color */
+main, [role="main"] {
+  background-color: #0a0a0b !important;
+}
+
+/* Input area */
+textarea {
+  background-color: #14141a !important;
+  border-color: #2a2a35 !important;
+  color: #e2e0e8 !important;
+}
+
+/* Code blocks */
+pre, code {
+  background-color: #18181f !important;
+  border-color: #2a2a35 !important;
+}
+
+/* Accent color via gradient on key interactive elements */
+a[data-testid],
+button[data-testid*="submit"] {
+  color: #a78bfa !important;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px }
+::-webkit-scrollbar-track { background: #0a0a0b }
+::-webkit-scrollbar-thumb { background: #3d1a6e; border-radius: 4px }`,
+
+mono:`/* ═══════════════════════════════════
+   MONO PAPER — Complexity Custom CSS
+   Fixed: no [class*="bg-white"] usage
+═══════════════════════════════════ */
+
+/* Sidebar */
+.fixed {
+  background-color: #f4f4f2 !important;
+  border-color: #e0e0dc !important;
+}
+
+/* CSS variable overrides */
+:root {
+  --color-background: #fafaf9 !important;
+  --color-foreground: #1a1a18 !important;
+  --color-card: #ffffff !important;
+  --color-border: #e4e4e0 !important;
+  --color-muted-foreground: #5a5a56 !important;
+}
+
+/* Body bg + text together */
+html, body {
+  background-color: #fafaf9 !important;
+  color: #1a1a18 !important;
+}
+
+main, [role="main"] {
+  background-color: #fafaf9 !important;
+}
+
+/* Typography upgrade */
+body, p, li, td {
+  font-family: 'Georgia', 'Times New Roman', serif !important;
+  line-height: 1.8 !important;
+}
+h1, h2, h3, h4 {
+  font-family: 'Georgia', serif !important;
+  letter-spacing: -0.02em !important;
+  color: #0a0a08 !important;
+}
+
+/* Code */
+pre, code {
+  background-color: #f0f0ec !important;
+  border-color: #dcdcd8 !important;
+  color: #1a1a18 !important;
+}
+
+textarea {
+  background-color: #f4f4f2 !important;
+  border-color: #dcdcd8 !important;
+  color: #1a1a18 !important;
+}
+
+::-webkit-scrollbar { width: 4px }
+::-webkit-scrollbar-track { background: #fafaf9 }
+::-webkit-scrollbar-thumb { background: #c0c0bc; border-radius: 4px }`,
+
+ocean:`/* ═══════════════════════════════════
+   DEEP OCEAN — Complexity Custom CSS
+   Fixed: no [class*="bg-white"] usage
+═══════════════════════════════════ */
+
+.fixed {
+  background-color: #061828 !important;
+  border-color: #0f3048 !important;
+}
+
+:root {
+  --color-background: #071e2e !important;
+  --color-foreground: #c8e6f5 !important;
+  --color-card: #0a2640 !important;
+  --color-border: #0f3a58 !important;
+  --color-primary: #0ea5e9 !important;
+  --color-muted-foreground: #7baec8 !important;
+}
+
+html, body {
+  background-color: #071e2e !important;
+  color: #c8e6f5 !important;
+}
+
+main, [role="main"] {
+  background-color: #071e2e !important;
+}
+
+textarea {
+  background-color: #0a2438 !important;
+  border-color: #0f3452 !important;
+  color: #c8e6f5 !important;
+}
+
+pre, code {
+  background-color: #0a2438 !important;
+  border-color: #0f3452 !important;
+}
+
+::-webkit-scrollbar { width: 4px }
+::-webkit-scrollbar-track { background: #071e2e }
+::-webkit-scrollbar-thumb { background: #0ea5e9; border-radius: 4px }`,
+
+forest:`/* ═══════════════════════════════════
+   FOREST HACKER — Complexity Custom CSS
+   Fixed: no [class*="bg-white"] usage
+═══════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500&display=swap');
+
+.fixed {
+  background-color: #0b1a0d !important;
+  border-color: #1a3320 !important;
+}
+
+:root {
+  --color-background: #0d1a0f !important;
+  --color-foreground: #86efac !important;
+  --color-card: #101f12 !important;
+  --color-border: #1c3422 !important;
+  --color-primary: #4ade80 !important;
+  --color-muted-foreground: #4ade8099 !important;
+}
+
+html, body {
+  background-color: #0d1a0f !important;
+  color: #86efac !important;
+  font-family: 'JetBrains Mono', monospace !important;
+}
+
+main, [role="main"] {
+  background-color: #0d1a0f !important;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'JetBrains Mono', monospace !important;
+  color: #4ade80 !important;
+}
+
+textarea {
+  background-color: #0d1a0f !important;
+  border-color: #1c3422 !important;
+  color: #86efac !important;
+  caret-color: #4ade80 !important;
+}
+
+pre, code {
+  background-color: #0a150c !important;
+  border-color: #1a4020 !important;
+  color: #86efac !important;
+}
+
+::-webkit-scrollbar { width: 4px }
+::-webkit-scrollbar-track { background: #0a150c }
+::-webkit-scrollbar-thumb { background: #16a34a; border-radius: 4px }`,
+
+clay:`/* ═══════════════════════════════════
+   CLAY WARM — Complexity Custom CSS
+   Fixed: no [class*="bg-white"] usage
+═══════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&display=swap');
+
+.fixed {
+  background-color: #f2e8dc !important;
+  border-color: #e0cdb8 !important;
+}
+
+:root {
+  --color-background: #f9f0e8 !important;
+  --color-foreground: #2d1f10 !important;
+  --color-card: #fdf6ee !important;
+  --color-border: #e8d9c8 !important;
+  --color-primary: #d97706 !important;
+  --color-muted-foreground: #78583a !important;
+}
+
+html, body {
+  background-color: #f9f0e8 !important;
+  color: #2d1f10 !important;
+}
+
+main, [role="main"] {
+  background-color: #f9f0e8 !important;
+}
+
+body, p, li {
+  font-family: 'Lora', Georgia, serif !important;
+  line-height: 1.8 !important;
+}
+
+textarea {
+  background-color: #f2e8dc !important;
+  border-color: #dcc8b0 !important;
+  color: #2d1f10 !important;
+}
+
+pre, code {
+  background-color: #f0e4d4 !important;
+  border-color: #dcc8b0 !important;
+  color: #2d1f10 !important;
+}
+
+::-webkit-scrollbar { width: 4px }
+::-webkit-scrollbar-track { background: #f9f0e8 }
+::-webkit-scrollbar-thumb { background: #d97706; border-radius: 4px }`,
+
+slate:`/* ═══════════════════════════════════
+   SLATE PRO — Complexity Custom CSS
+   Fixed: no [class*="bg-white"] usage
+═══════════════════════════════════ */
+
+.fixed {
+  background-color: #0d1424 !important;
+  border-color: #1e2d45 !important;
+}
+
+:root {
+  --color-background: #0f172a !important;
+  --color-foreground: #cbd5e1 !important;
+  --color-card: #131d33 !important;
+  --color-border: #1e2d45 !important;
+  --color-primary: #0284c7 !important;
+  --color-muted-foreground: #64748b !important;
+}
+
+html, body {
+  background-color: #0f172a !important;
+  color: #cbd5e1 !important;
+}
+
+main, [role="main"] {
+  background-color: #0f172a !important;
+}
+
+textarea {
+  background-color: #111827 !important;
+  border-color: #1e2d45 !important;
+  color: #cbd5e1 !important;
+}
+
+pre, code {
+  background-color: #0a1120 !important;
+  border-color: #1a2840 !important;
+}
+
+::-webkit-scrollbar { width: 4px }
+::-webkit-scrollbar-track { background: #0f172a }
+::-webkit-scrollbar-thumb { background: #0284c7; border-radius: 4px }`
+};
+
+function copyTheme(btn,key){
+  const css=THEMES[key];
+  const ok=()=>{btn.classList.add('copied');btn.innerHTML='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Copied!';setTimeout(()=>{btn.classList.remove('copied');btn.innerHTML='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy CSS'},2200)};
+  navigator.clipboard.writeText(css).then(ok).catch(()=>{const ta=document.createElement('textarea');ta.value=css;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);ok()});
+}
+</script>
+</body>
+</html>
